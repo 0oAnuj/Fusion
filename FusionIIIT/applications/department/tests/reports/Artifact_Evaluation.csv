@@ -1,0 +1,29 @@
+Artifact Type,Artifact ID,Title,Pass,Partial,Fail,Final Status
+UC,DEPT-UC-001,View Announcements,3,0,0,Implemented Correctly
+UC,DEPT-UC-002,Create Announcement,3,0,0,Implemented Correctly
+UC,DEPT-UC-003,Remove Announcement,3,0,0,Implemented Correctly
+UC,DEPT-UC-004,Request Stock Item,3,0,0,Implemented Correctly
+UC,DEPT-UC-005,Approve or Reject Stock Request,3,0,0,Implemented Correctly
+UC,DEPT-UC-006,Allocate and Issue Stock,3,0,0,Implemented Correctly
+UC,DEPT-UC-007,Submit Feedback,3,0,0,Implemented Correctly
+UC,DEPT-UC-008,Review and Resolve Feedback,3,0,0,Implemented Correctly
+UC,DEPT-UC-009,Manage Timetable,3,0,0,Implemented Correctly
+UC,DEPT-UC-010,User Profile and Department Details,3,0,0,Implemented Correctly
+UC,DEPT-UC-011,View Department Resources,3,0,0,Implemented Correctly
+UC,DEPT-UC-012,Approve Official Department Changes,3,0,0,Implemented Correctly
+UC,DEPT-UC-013,Send System Notifications,3,0,0,Implemented Correctly
+BR,BR-DEPT-001,Announcement Creation Authority,2,0,0,Enforced Correctly
+BR,BR-DEPT-002,Announcement Visibility Filtering,2,0,0,Enforced Correctly
+BR,BR-DEPT-003,Announcement Content Validation,2,0,0,Enforced Correctly
+BR,BR-DEPT-004,Announcement Modification Authority,2,0,0,Enforced Correctly
+BR,BR-DEPT-005,Stock Request Eligibility,2,0,0,Enforced Correctly
+BR,BR-DEPT-006,HOD Stock Approval Authority,2,0,0,Enforced Correctly
+BR,BR-DEPT-007,Stock Issuance Control,2,0,0,Enforced Correctly
+BR,BR-DEPT-008,Feedback Submission Eligibility,2,0,0,Enforced Correctly
+BR,BR-DEPT-009,Feedback Resolution Authority,2,0,0,Enforced Correctly
+BR,BR-DEPT-010,Timetable Conflict Validation,2,0,0,Enforced Correctly
+BR,BR-DEPT-011,Department Data Approval Rule,2,0,0,Enforced Correctly
+BR,BR-DEPT-012,Resource Visibility Control,2,0,0,Enforced Correctly
+BR,BR-DEPT-013,HOD Approval for Official Updates,2,0,0,Enforced Correctly
+BR,BR-DEPT-014,Notification Dispatch Rule,2,0,0,Enforced Correctly
+WF,WF-1,Stock request approval lifecycle,2,0,0,Complete

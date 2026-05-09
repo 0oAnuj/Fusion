@@ -1,0 +1,62 @@
+S.No.,UC_ID,UC_Name,Actor/User,Expected_Outcome,Implemented_Status,Score (0-3),Role-Conformance Status,Evidence,Remarks
+1,DEPT-UC-001,View Announcements,"Student, Faculty, Dept_Admin, HOD","User has successfully viewed relevant announcements.",Successful,3,Conformant,"1.Backend endpoint for announcement listing: views.py:715
+2.API route mapping for branch-wise listing: api/urls.py:29
+3.Frontend announcements fetch call: Announcements.jsx:31
+4.Frontend tab exposure for this UC: DeptTabs.jsx:70-71","BRs: BR-DEPT-002; Preconditions: User is successfully logged into the Fusion system."
+2,DEPT-UC-002,Create Announcement,"Faculty, Dept_Admin, HOD","Announcement is published and visible to target users.",Successful,3,Conformant,"1.Backend create endpoint: views.py:670
+2.API route mapping for create: api/urls.py:25
+3.Frontend submit handler: MakeAnnouncement.jsx:42
+4.Frontend POST call for create: MakeAnnouncement.jsx:80
+5.Frontend form submit trigger: MakeAnnouncement.jsx:139","BRs: BR-DEPT-001, BR-DEPT-003; Preconditions: User is authenticated. User has announcement creation privileges."
+3,DEPT-UC-003,Remove Announcement,HOD,"Announcement is removed successfully.",Successful,3,Conformant,"1.Backend delete endpoint: views.py:756
+2.API route mapping for delete: api/urls.py:26
+3.Frontend delete API call: ManageAnnouncements.jsx:59
+4.Frontend remove announcements module entry: DeptTabs.jsx:80-81","BRs: BR-DEPT-004; Preconditions: HOD is authenticated."
+4,DEPT-UC-004,Request Stock Item,Faculty,"Stock request is successfully submitted.",Successful,3,Conformant,"1.Backend stock request endpoint (POST path): views.py:1375
+2.API route mapping for stock request create/list: api/urls.py:41
+3.Frontend submit handler: RequestStockItem.jsx:65
+4.Frontend API call for create stock request: api.js:35
+5.Frontend submit button trigger: RequestStockItem.jsx:148-149","BRs: BR-DEPT-005; Preconditions: Faculty is authenticated."
+5,DEPT-UC-005,Approve or Reject Stock Request,HOD,"Request is authorized or rejected.",Successful,3,Conformant,"1.Backend approve endpoint: views.py:1489
+2.Backend reject endpoint: views.py:1531
+3.API routes for approve/reject: api/urls.py:42-43
+4.Frontend approve/reject handlers: ApproveRejectStockRequest.jsx:49-52
+5.Frontend approve/reject API calls: api.js:44-53","BRs: BR-DEPT-006; Preconditions: HOD is authenticated."
+6,DEPT-UC-006,Allocate and Issue Stock,Dept_Admin,"Stock is issued and logged successfully.",Successful,3,Conformant,"1.Backend allocation endpoint: views.py:1573
+2.API route mapping for allocation: api/urls.py:44
+3.Frontend allocation submit handler: AllocateIssueStock.jsx:79
+4.Frontend allocation API call: api.js:62
+5.Frontend allocate button trigger: AllocateIssueStock.jsx:185-186","BRs: BR-DEPT-007; Preconditions: Request is approved by HOD."
+7,DEPT-UC-007,Submit Feedback,"Student, Faculty","Feedback is successfully submitted.",Successful,3,Conformant,"1.Backend submit feedback endpoint: views.py:1058
+2.API route mapping for submit feedback: api/urls.py:30
+3.Frontend feedback submit handler: FeedbackForm.jsx:59
+4.Frontend feedback POST call: FeedbackForm.jsx:77
+5.Frontend submit button trigger: FeedbackForm.jsx:157","BRs: BR-DEPT-008; Preconditions: User is authenticated."
+8,DEPT-UC-008,Review and Resolve Feedback,"Dept_Admin, HOD","Feedback is resolved or closed.",Successful,3,Conformant,"1.Backend feedback list endpoint: views.py:1123
+2.Backend feedback lifecycle endpoint: views.py:1210
+3.API route mapping for list/lifecycle: api/urls.py:31,34-36
+4.Frontend feedback review API calls: ViewFeedback.jsx:46,129
+5.Frontend review module tab mapping: DeptTabs.jsx:120-121","BRs: BR-DEPT-009; Preconditions: Authorized user is logged in."
+9,DEPT-UC-009,Manage Timetable,Dept_Admin,"Timetable is updated successfully.",Successful,3,Conformant,"1.Frontend timetable module component: ManageTimetable.jsx:4
+2.Frontend timetable view action: ManageTimetable.jsx:34-40
+3.Frontend module exposure in tabs: DeptTabs.jsx:91-92
+4.BR mapping and validation coverage in reports: tests/reports/Artifact_Evaluation.csv:10","BRs: BR-DEPT-010; Preconditions: Dept_Admin is authenticated."
+10,DEPT-UC-010,User Profile and Department Details,"Dept_Admin, HOD","Official department changes are recorded in a pending approval state.",Successful,3,Conformant,"1.Backend update/create endpoint: views.py:1675
+2.API route mapping for profile/department update: api/urls.py:10
+3.Frontend profile submit API call: UserProfileDepartmentDetails.jsx:97
+4.Frontend module tab mapping: DeptTabs.jsx:64","BRs: BR-DEPT-011; Preconditions: User is authenticated."
+11,DEPT-UC-011,View Department Resources,"Student, Faculty, Dept_Admin, HOD","User has viewed department resources.",Successful,3,Conformant,"1.Backend resources endpoints: views.py:2105 (labs), views.py:2195 (facilities), views.py:1375 (stock list)
+2.API route mapping for resources: api/urls.py:19,22,41
+3.Frontend facilities fetch call: Facilities.jsx:56
+4.Frontend department gallery facilities fetch: DepartmentGallery.jsx:28
+5.Frontend resources tab mapping: DeptTabs.jsx:87","BRs: BR-DEPT-012; Preconditions: User is authenticated."
+12,DEPT-UC-012,Approve Official Department Changes,HOD,"Official department data is either published (approved) or discarded (rejected).",Successful,3,Conformant,"1.Backend pending requests list endpoint: views.py:1897
+2.Backend decision endpoint (approve/reject): views.py:2013
+3.API route mapping for list/decision: api/urls.py:12,15-17
+4.Frontend requests fetch and decision calls: ApproveOfficialDepartmentChanges.jsx:35,68
+5.Frontend module tab mapping: DeptTabs.jsx:138-139","BRs: BR-DEPT-011, BR-DEPT-013; Preconditions: HOD is authenticated. A pending department update request exists."
+13,DEPT-UC-013,Send System Notifications,System,"Relevant users are notified of system events. All functional requirements from Sections 3.1 to 3.8 are fully covered.",Successful,3,Conformant,"1.Backend manual notification endpoint: views.py:1308
+2.Backend event-driven notification queue: views.py:430
+3.API route mapping for notifications: api/urls.py:46
+4.Frontend notifications submit call: SendSystemNotifications.jsx:48
+5.Frontend module tab mapping: DeptTabs.jsx:125-126","BRs: BR-DEPT-014; Preconditions: Triggering event has occurred."

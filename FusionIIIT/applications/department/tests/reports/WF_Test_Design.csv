@@ -1,0 +1,3 @@
+WF ID,WF Title,Test Category,Scenario,Expected Final State
+WF-1,Stock request approval lifecycle,End-to-End,Create request then approve it,Request status becomes Approved
+WF-1,Stock request approval lifecycle,Negative,Create request then reject it,Request status becomes Rejected

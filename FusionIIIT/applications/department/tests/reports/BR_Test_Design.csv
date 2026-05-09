@@ -1,0 +1,29 @@
+BR ID,BR Title,Test Category,Input Action,Expected Result
+BR-DEPT-001,Announcement Creation Authority,Valid,Create announcement as faculty/staff with rights,Announcement creation is permitted
+BR-DEPT-001,Announcement Creation Authority,Invalid,Create announcement as unauthorized role,Announcement creation is denied
+BR-DEPT-002,Announcement Visibility Filtering,Valid,Fetch announcements for matching target scope,Relevant announcement is visible
+BR-DEPT-002,Announcement Visibility Filtering,Invalid,Fetch announcements for non-matching target scope,Announcement is hidden
+BR-DEPT-003,Announcement Content Validation,Valid,Publish announcement with valid content and target fields,Announcement is published
+BR-DEPT-003,Announcement Content Validation,Invalid,Publish announcement with missing mandatory field,Publication is blocked
+BR-DEPT-004,Announcement Modification Authority,Valid,Modify announcement as HOD,Modification is allowed
+BR-DEPT-004,Announcement Modification Authority,Invalid,Modify announcement as non-HOD,Modification is denied
+BR-DEPT-005,Stock Request Eligibility,Valid,Submit stock request as Faculty,Request is accepted
+BR-DEPT-005,Stock Request Eligibility,Invalid,Submit stock request as unauthorized role,Request is denied
+BR-DEPT-006,HOD Stock Approval Authority,Valid,Approve stock request as HOD,Approval is allowed
+BR-DEPT-006,HOD Stock Approval Authority,Invalid,Approve stock request as non-HOD,Approval is denied
+BR-DEPT-007,Stock Issuance Control,Valid,Issue approved stock as Dept_Admin,Issuance is allowed
+BR-DEPT-007,Stock Issuance Control,Invalid,Issue stock without approval or by wrong role,Issuance is blocked
+BR-DEPT-008,Feedback Submission Eligibility,Valid,Submit feedback as authenticated student/faculty,Submission is accepted
+BR-DEPT-008,Feedback Submission Eligibility,Invalid,Submit feedback as unauthenticated/unauthorized user,Submission is denied
+BR-DEPT-009,Feedback Resolution Authority,Valid,Resolve feedback as Dept_Admin/HOD,Resolution is allowed
+BR-DEPT-009,Feedback Resolution Authority,Invalid,Resolve feedback as unauthorized role,Resolution is denied
+BR-DEPT-010,Timetable Conflict Validation,Valid,Save timetable with non-overlapping slots,Timetable is saved
+BR-DEPT-010,Timetable Conflict Validation,Invalid,Save timetable with overlapping slots,Save is rejected
+BR-DEPT-011,Department Data Approval Rule,Valid,Publish official change after HOD approval,Publish succeeds
+BR-DEPT-011,Department Data Approval Rule,Invalid,Publish official change without HOD approval,Publish blocked
+BR-DEPT-012,Resource Visibility Control,Valid,View resource with required access rights,Resource is displayed
+BR-DEPT-012,Resource Visibility Control,Invalid,View resource without access rights,Resource is hidden
+BR-DEPT-013,HOD Approval for Official Updates,Valid,Approve official update as HOD,Approval is permitted
+BR-DEPT-013,HOD Approval for Official Updates,Invalid,Approve official update as non-HOD,Approval is denied
+BR-DEPT-014,Notification Dispatch Rule,Valid,Trigger supported department event,Notification is dispatched
+BR-DEPT-014,Notification Dispatch Rule,Invalid,Trigger unsupported/invalid event,Notification is not dispatched

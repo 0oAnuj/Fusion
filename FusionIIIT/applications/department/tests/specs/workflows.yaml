@@ -1,0 +1,10 @@
+workflows:
+  - id: "WF-1"
+    title: "Stock request approval lifecycle"
+    description: "User raises request and department acts on it"
+    e2e_tests:
+      - scenario: "Create request then approve it"
+        expected_final_state: "Request status becomes Approved"
+    negative_tests:
+      - scenario: "Create request then reject it"
+        expected_final_state: "Request status becomes Rejected"

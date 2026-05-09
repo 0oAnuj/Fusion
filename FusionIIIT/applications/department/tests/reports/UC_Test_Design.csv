@@ -1,0 +1,40 @@
+UC ID,UC Title,Test Category,Scenario,Preconditions,Input Action,Expected Result
+DEPT-UC-001,View Announcements,Happy Path,User opens announcements and sees relevant items,Active announcements exist,Navigate to announcements dashboard section,Filtered announcements are displayed
+DEPT-UC-001,View Announcements,Alternate Path,No announcements available,No active announcement matches user context,Navigate to announcements dashboard section,System shows empty-state message
+DEPT-UC-001,View Announcements,Exception,Announcement retrieval fails,Unexpected backend error,Navigate to announcements dashboard section,System returns graceful error response
+DEPT-UC-002,Create Announcement,Happy Path,Authorized user publishes valid announcement,Form input is valid,Submit create announcement form,Announcement is published and notifications are sent
+DEPT-UC-002,Create Announcement,Alternate Path,Validation fails during creation,Mandatory field missing or invalid,Submit create announcement form,Validation error is shown
+DEPT-UC-002,Create Announcement,Exception,Unauthorized creation attempt,User lacks announcement creation authority,Submit create announcement request,Request is denied
+DEPT-UC-003,Remove Announcement,Happy Path,HOD hides/deletes active announcement,Announcement exists,Select announcement and choose hide/delete,Announcement state is updated
+DEPT-UC-003,Remove Announcement,Alternate Path,Announcement already inactive,Selected announcement already hidden/deleted,Attempt hide/delete,System preserves current state
+DEPT-UC-003,Remove Announcement,Exception,Non-HOD attempts announcement removal,Actor is not HOD,Attempt hide/delete,Request is denied
+DEPT-UC-004,Request Stock Item,Happy Path,Faculty submits valid stock request,Stock request payload is valid,Submit stock item and quantity,Request is stored as Pending HOD Approval
+DEPT-UC-004,Request Stock Item,Alternate Path,Insufficient stock for requested item,Requested quantity exceeds availability,Submit stock request,Request is rejected with message
+DEPT-UC-004,Request Stock Item,Exception,Unauthorized user requests stock,Actor is not faculty,Submit stock request,Request is denied
+DEPT-UC-005,Approve or Reject Stock Request,Happy Path,HOD approves stock request,Request is pending,Review and approve request,Status updated and notification sent
+DEPT-UC-005,Approve or Reject Stock Request,Alternate Path,HOD rejects stock request,Request is pending,Review and reject request,Status updated to rejected
+DEPT-UC-005,Approve or Reject Stock Request,Exception,Non-HOD attempts approval/rejection,Actor is not HOD,Attempt stock decision,Request is denied
+DEPT-UC-006,Allocate and Issue Stock,Happy Path,Dept_Admin issues approved stock,Approved request exists,Confirm stock issuance,"Item marked issued, inventory decremented, issue log recorded"
+DEPT-UC-006,Allocate and Issue Stock,Alternate Path,Inventory mismatch on issue,Issued stock count mismatch detected,Attempt issuance,Issuance is blocked
+DEPT-UC-006,Allocate and Issue Stock,Exception,Issue attempted before approval,Request is not approved,Attempt issuance,Issuance is denied
+DEPT-UC-007,Submit Feedback,Happy Path,Authenticated user submits feedback,Feedback form has required inputs,Submit feedback form,Feedback stored with New status and admin notified
+DEPT-UC-007,Submit Feedback,Alternate Path,Submission fails due to invalid data,Invalid feedback payload,Submit feedback form,Error message displayed
+DEPT-UC-007,Submit Feedback,Exception,Unauthenticated feedback submission,No active session,Submit feedback form,Submission is denied
+DEPT-UC-008,Review and Resolve Feedback,Happy Path,Authorized user resolves feedback,Feedback record exists,Update feedback status/remarks,Feedback marked Resolved or Closed
+DEPT-UC-008,Review and Resolve Feedback,Alternate Path,Feedback requires escalation,Issue requires higher authority,Escalate feedback,Feedback forwarded to HOD
+DEPT-UC-008,Review and Resolve Feedback,Exception,Unauthorized user attempts feedback resolution,Actor lacks role,Attempt feedback update,Request is denied
+DEPT-UC-009,Manage Timetable,Happy Path,Save timetable without conflicts,No overlapping slots,Upload/edit timetable and save,Timetable saved
+DEPT-UC-009,Manage Timetable,Alternate Path,Conflict detected during save,Overlapping timetable slots present,Upload/edit timetable and save,Save blocked with conflict error
+DEPT-UC-009,Manage Timetable,Exception,Unauthorized timetable modification,Actor is not Dept_Admin,Attempt timetable update,Request is denied
+DEPT-UC-010,User Profile and Department Details,Happy Path,Official change submitted for approval,Valid official change payload,Update profile/department details,Pending approval request is created and HOD is notified
+DEPT-UC-010,User Profile and Department Details,Alternate Path,Validation fails,Invalid data,Submit update,Validation error shown
+DEPT-UC-010,User Profile and Department Details,Exception,Unauthorized update initiation,Actor lacks required role,Submit official change,Request is denied
+DEPT-UC-011,View Department Resources,Happy Path,Authorized user views resources,Resources exist for selected category,Select resource category,Role-filtered resources are displayed
+DEPT-UC-011,View Department Resources,Alternate Path,No resources in selected category,Category is empty,Select resource category,Empty-state message shown
+DEPT-UC-011,View Department Resources,Exception,Unauthorized resource access,Insufficient role access,Open restricted resource category,Resource access denied/hidden
+DEPT-UC-012,Approve Official Department Changes,Happy Path,HOD approves official change,Pending request exists,Review and approve request,Department data updated and requester notified
+DEPT-UC-012,Approve Official Department Changes,Alternate Path,HOD rejects official change,Pending request exists,Review and reject request,No official changes applied
+DEPT-UC-012,Approve Official Department Changes,Exception,Non-HOD attempts official change approval,Actor is not HOD,Attempt approve/reject,Request is denied
+DEPT-UC-013,Send System Notifications,Happy Path,Supported event triggers notifications,Event type is supported,Generate event (stock/approval/feedback/announcement),Relevant users receive notification
+DEPT-UC-013,Send System Notifications,Alternate Path,Notification delivery failure,Downstream notification channel issue,Attempt notification dispatch,Failure logged for retry
+DEPT-UC-013,Send System Notifications,Exception,Unsupported event type,Event type not in supported set,Attempt notification dispatch,No notification sent

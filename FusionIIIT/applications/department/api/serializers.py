@@ -1,62 +1,16 @@
 from rest_framework import serializers
-from applications.department.models import Announcements
-from applications.academic_information.models import Spi, Student
-from applications.globals.models import (Designation, ExtraInfo,
-                                         HoldsDesignation,Faculty)
-from applications.eis.models import (faculty_about, emp_research_projects)
 
 
-class AnnouncementSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Announcements 
-        fields = ('__all__')
-        
-        extra_kwargs = {
-            'maker_id': {'required': False}
-        }
-        
-    def create(self, validated_data):
-        user = self.context['request'].user
-        user_info = ExtraInfo.objects.all().select_related('user','department').filter(user=user).first()
-        validated_data['maker_id'] = user_info
-        return Announcements.objects.create(**validated_data)
-    
-class ExtraInfoSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = ExtraInfo 
-        fields = ('__all__')
+class StockRequestCreateSerializer(serializers.Serializer):
+    itemName = serializers.CharField(max_length=200)
+    quantity = serializers.IntegerField(min_value=1)
+    department = serializers.CharField(max_length=40)
+    description = serializers.CharField(required=False, allow_blank=True)
 
-class SpiSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Spi 
-        fields = ('__all__')
-        
-class StudentSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Student  
-        fields = ('__all__')
-        
-class DesignationSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Designation 
-        fields = ('__all__')
-        
-class HoldsDesignationSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = HoldsDesignation 
-        fields = ('__all__')
-        
-class FacultySerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Faculty 
-        fields = ('__all__')
 
-class faculty_aboutSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = faculty_about 
-        fields = ('__all__')
-        
-class emp_research_projectsSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = emp_research_projects 
-        fields = ('__all__')
+class StockAllocationSerializer(serializers.Serializer):
+    requestId = serializers.IntegerField(required=False)
+    item = serializers.CharField(max_length=200, required=False, allow_blank=True)
+    quantity = serializers.IntegerField(min_value=1, required=False)
+    department = serializers.CharField(max_length=40, required=False, allow_blank=True)
+    notes = serializers.CharField(required=False, allow_blank=True)

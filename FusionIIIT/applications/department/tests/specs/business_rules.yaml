@@ -1,0 +1,140 @@
+business_rules:
+  - id: "BR-DEPT-001"
+    title: "Announcement Creation Authority"
+    description: "Only Faculty, Dept_Admin, or HOD may create announcements"
+    valid_tests:
+      - input_action: "Create announcement as faculty/staff with rights"
+        expected_result: "Announcement creation is permitted"
+    invalid_tests:
+      - input_action: "Create announcement as unauthorized role"
+        expected_result: "Announcement creation is denied"
+
+  - id: "BR-DEPT-002"
+    title: "Announcement Visibility Filtering"
+    description: "Announcements are shown only to matching role/program/year audience"
+    valid_tests:
+      - input_action: "Fetch announcements for matching target scope"
+        expected_result: "Relevant announcement is visible"
+    invalid_tests:
+      - input_action: "Fetch announcements for non-matching target scope"
+        expected_result: "Announcement is hidden"
+
+  - id: "BR-DEPT-003"
+    title: "Announcement Content Validation"
+    description: "Announcement requires mandatory content and targeting fields"
+    valid_tests:
+      - input_action: "Publish announcement with valid content and target fields"
+        expected_result: "Announcement is published"
+    invalid_tests:
+      - input_action: "Publish announcement with missing mandatory field"
+        expected_result: "Publication is blocked"
+
+  - id: "BR-DEPT-004"
+    title: "Announcement Modification Authority"
+    description: "Only HOD may hide/delete active announcements"
+    valid_tests:
+      - input_action: "Modify announcement as HOD"
+        expected_result: "Modification is allowed"
+    invalid_tests:
+      - input_action: "Modify announcement as non-HOD"
+        expected_result: "Modification is denied"
+
+  - id: "BR-DEPT-005"
+    title: "Stock Request Eligibility"
+    description: "Only Faculty may submit stock requests"
+    valid_tests:
+      - input_action: "Submit stock request as Faculty"
+        expected_result: "Request is accepted"
+    invalid_tests:
+      - input_action: "Submit stock request as unauthorized role"
+        expected_result: "Request is denied"
+
+  - id: "BR-DEPT-006"
+    title: "HOD Stock Approval Authority"
+    description: "Only HOD may approve/reject stock requests"
+    valid_tests:
+      - input_action: "Approve stock request as HOD"
+        expected_result: "Approval is allowed"
+    invalid_tests:
+      - input_action: "Approve stock request as non-HOD"
+        expected_result: "Approval is denied"
+
+  - id: "BR-DEPT-007"
+    title: "Stock Issuance Control"
+    description: "Issuance only after approval and only by Dept_Admin"
+    valid_tests:
+      - input_action: "Issue approved stock as Dept_Admin"
+        expected_result: "Issuance is allowed"
+    invalid_tests:
+      - input_action: "Issue stock without approval or by wrong role"
+        expected_result: "Issuance is blocked"
+
+  - id: "BR-DEPT-008"
+    title: "Feedback Submission Eligibility"
+    description: "Only authenticated Students and Faculty can submit feedback"
+    valid_tests:
+      - input_action: "Submit feedback as authenticated student/faculty"
+        expected_result: "Submission is accepted"
+    invalid_tests:
+      - input_action: "Submit feedback as unauthenticated/unauthorized user"
+        expected_result: "Submission is denied"
+
+  - id: "BR-DEPT-009"
+    title: "Feedback Resolution Authority"
+    description: "Only Dept_Admin or HOD can resolve/close feedback"
+    valid_tests:
+      - input_action: "Resolve feedback as Dept_Admin/HOD"
+        expected_result: "Resolution is allowed"
+    invalid_tests:
+      - input_action: "Resolve feedback as unauthorized role"
+        expected_result: "Resolution is denied"
+
+  - id: "BR-DEPT-010"
+    title: "Timetable Conflict Validation"
+    description: "Timetable save must reject overlapping slots"
+    valid_tests:
+      - input_action: "Save timetable with non-overlapping slots"
+        expected_result: "Timetable is saved"
+    invalid_tests:
+      - input_action: "Save timetable with overlapping slots"
+        expected_result: "Save is rejected"
+
+  - id: "BR-DEPT-011"
+    title: "Department Data Approval Rule"
+    description: "Official department changes require HOD approval before publish"
+    valid_tests:
+      - input_action: "Publish official change after HOD approval"
+        expected_result: "Publish succeeds"
+    invalid_tests:
+      - input_action: "Publish official change without HOD approval"
+        expected_result: "Publish blocked"
+
+  - id: "BR-DEPT-012"
+    title: "Resource Visibility Control"
+    description: "Resource visibility depends on role/access rights"
+    valid_tests:
+      - input_action: "View resource with required access rights"
+        expected_result: "Resource is displayed"
+    invalid_tests:
+      - input_action: "View resource without access rights"
+        expected_result: "Resource is hidden"
+
+  - id: "BR-DEPT-013"
+    title: "HOD Approval for Official Updates"
+    description: "Only HOD can approve/reject official department updates"
+    valid_tests:
+      - input_action: "Approve official update as HOD"
+        expected_result: "Approval is permitted"
+    invalid_tests:
+      - input_action: "Approve official update as non-HOD"
+        expected_result: "Approval is denied"
+
+  - id: "BR-DEPT-014"
+    title: "Notification Dispatch Rule"
+    description: "System sends notifications for supported departmental events"
+    valid_tests:
+      - input_action: "Trigger supported department event"
+        expected_result: "Notification is dispatched"
+    invalid_tests:
+      - input_action: "Trigger unsupported/invalid event"
+        expected_result: "Notification is not dispatched"
